@@ -1,0 +1,37 @@
+[
+ {
+  "id": "berel",
+  "nombre": "Berel",
+  "logo": "assets/img/marcas/berel.webp"
+ },
+ {
+  "id": "thermotek",
+  "nombre": "Thermotek",
+  "logo": "assets/img/marcas/thermotek.webp"
+ },
+ {
+  "id": "pasa",
+  "nombre": "PASA",
+  "logo": "assets/img/marcas/pasa.webp"
+ },
+ {
+  "id": "ftp",
+  "nombre": "FTP",
+  "logo": "assets/img/marcas/ftp.webp"
+ },
+ {
+  "id": "sika",
+  "nombre": "Sika",
+  "logo": "assets/img/marcas/sika.webp"
+ },
+ {
+  "id": "chovatek",
+  "nombre": "Chovatek",
+  "logo": "assets/img/marcas/chovatek.webp"
+ },
+ {
+  "id": "truper",
+  "nombre": "Truper",
+  "logo": "assets/img/marcas/truper.webp"
+ }
+]

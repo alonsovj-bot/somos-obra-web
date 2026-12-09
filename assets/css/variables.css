@@ -1,0 +1,36 @@
+/* ==========================================================
+   SOMOS OBRA — Variables de diseño
+   Cambia aquí colores, tipografía y medidas de todo el sitio.
+   ========================================================== */
+:root {
+    /* Marca */
+    --color-brand: #f47721;          /* Naranja principal */
+    --color-brand-hover: #e0650f;
+    --color-brand-strong: #b4500a;   /* Naranja oscuro para TEXTO sobre fondo claro (contraste AA) */
+    --color-brand-soft: #fff1e6;
+
+    /* Neutros */
+    --color-ink: #171717;            /* Negro secundario */
+    --color-ink-soft: #2a2a2a;
+    --color-muted: #5c5c5c;
+    --color-surface: #f5f5f4;        /* Gris claro */
+    --color-line: #e5e5e5;
+    --color-white: #ffffff;
+
+    /* Estados */
+    --color-whatsapp: #25d366;
+    --color-warning-bg: #fffbeb;
+    --color-warning-text: #78350f;
+    --color-error-bg: #fef2f2;
+    --color-error-text: #991b1b;
+
+    /* Tipografía (fuentes del sistema: sin descargas externas) */
+    --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    /* Medidas */
+    --container: 1200px;
+    --radius: 14px;
+    --radius-pill: 999px;
+    --shadow-card: 0 1px 2px rgb(23 23 23 / 0.06), 0 8px 24px -12px rgb(23 23 23 / 0.18);
+    --header-height: 72px;
+}

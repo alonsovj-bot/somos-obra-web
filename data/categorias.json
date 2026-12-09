@@ -1,0 +1,82 @@
+[
+ {
+  "id": "pinturas",
+  "nombre": "Pinturas",
+  "descripcion": "Vinil acrílicos, base agua y esmaltes",
+  "imagen": "assets/img/categorias/pinturas.webp",
+  "orden": 1,
+  "total": 9
+ },
+ {
+  "id": "thermotek",
+  "nombre": "Thermotek",
+  "descripcion": "Impermeabilizantes y productos asfálticos",
+  "imagen": "assets/img/categorias/thermotek.webp",
+  "orden": 2,
+  "total": 21
+ },
+ {
+  "id": "chovatek",
+  "nombre": "Chovatek",
+  "descripcion": "Mantos impermeabilizantes",
+  "imagen": "assets/img/categorias/chovatek.webp",
+  "orden": 3,
+  "total": 5
+ },
+ {
+  "id": "pasa",
+  "nombre": "PASA",
+  "descripcion": "Instaladores y refuerzos",
+  "imagen": "assets/img/productos/pasa-instalador-3-5-mm-f-p-bco-y-rojo-rollo.webp",
+  "orden": 4,
+  "total": 3
+ },
+ {
+  "id": "ftp-silletas",
+  "nombre": "FTP Silletas",
+  "descripcion": "Soportes para construcción",
+  "imagen": "assets/img/productos/silleta-piramidal-sp125-3-cm.webp",
+  "orden": 5,
+  "total": 20
+ },
+ {
+  "id": "herramienta",
+  "nombre": "Herramienta",
+  "descripcion": "Rodillos, brochas y accesorios",
+  "imagen": "assets/img/categorias/herramienta.webp",
+  "orden": 6,
+  "total": 44
+ },
+ {
+  "id": "mat-construccion",
+  "nombre": "Mat. Construcción",
+  "descripcion": "Clavos, pijas y materiales",
+  "imagen": "assets/img/categorias/mat-construccion.webp",
+  "orden": 7,
+  "total": 32
+ },
+ {
+  "id": "adhesivos",
+  "nombre": "Adhesivos",
+  "descripcion": "Cintas y selladores",
+  "imagen": "assets/img/categorias/adhesivos.webp",
+  "orden": 8,
+  "total": 14
+ },
+ {
+  "id": "limpieza",
+  "nombre": "Limpieza",
+  "descripcion": "Productos de higiene y mantenimiento",
+  "imagen": "assets/img/categorias/limpieza.webp",
+  "orden": 9,
+  "total": 15
+ },
+ {
+  "id": "aerosol",
+  "nombre": "Aerosol",
+  "descripcion": "Pinturas en spray",
+  "imagen": "assets/img/productos/aerosol-pintura-fluorescente.webp",
+  "orden": 10,
+  "total": 5
+ }
+]
