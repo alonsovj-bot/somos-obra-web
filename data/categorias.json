@@ -74,9 +74,9 @@
  {
   "id": "aerosol",
   "nombre": "Aerosol",
-  "descripcion": "Pinturas en spray",
-  "imagen": "assets/img/productos/aerosol-pintura-fluorescente.webp",
+  "descripcion": "Esmalte acrílico en aerosol Berel",
+  "imagen": "assets/img/categorias/aerosol.webp",
   "orden": 10,
-  "total": 5
+  "total": 4
  }
 ]

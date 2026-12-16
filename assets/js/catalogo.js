@@ -40,7 +40,7 @@ function filtrar({ categoria, q, ficha }) {
         if (categoria && p.categoria !== categoria) return false;
         if (ficha && !p.fichaTecnica) return false;
         if (!termino) return true;
-        const texto = normalizar(`${p.nombre} ${p.descripcion} ${p.marca ?? ''} ${p.subcategoria} ${mapaCategorias.get(p.categoria)?.nombre ?? ''}`);
+        const texto = normalizar(`${p.nombre} ${p.descripcion} ${p.marca ?? ''} ${p.subcategoria} ${mapaCategorias.get(p.categoria)?.nombre ?? ''} ${(p.colores ?? []).join(' ')}`);
         return termino.split(/\s+/).every((palabra) => texto.includes(palabra));
     });
 }

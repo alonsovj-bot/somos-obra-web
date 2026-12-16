@@ -80,6 +80,9 @@ async function iniciar() {
         p.marca ? [el('dt', { text: 'Marca' }), el('dd', { text: p.marca })] : null,
         cat ? [el('dt', { text: 'Categoría' }), el('dd', { text: cat.nombre })] : null,
         p.subcategoria ? [el('dt', { text: 'Línea' }), el('dd', { text: p.subcategoria })] : null,
+        p.presentacion ? [el('dt', { text: 'Presentación' }), el('dd', { text: p.presentacion })] : null,
+        Array.isArray(p.colores) && p.colores.length
+            ? [el('dt', { text: 'Colores' }), el('dd', { text: p.colores.join(', ') })] : null,
         [el('dt', { text: 'Precio' }), el('dd', { text: 'Bajo cotización' })],
     );
 

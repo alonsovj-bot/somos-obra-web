@@ -2307,68 +2307,98 @@
   "orden": 163
  },
  {
-  "id": "aerosol-pintura-fluorescente",
-  "nombre": "AEROSOL PINTURA FLUORESCENTE",
-  "descripcion": "Color vibrante y de alta visibilidad, ideal para señalización y acabados llamativos.",
+  "id": "berel-esmalte-acrilico-aerosol-brillante",
+  "nombre": "BEREL ESMALTE ACRÍLICO EN AEROSOL BRILLANTE 425 mL",
+  "descripcion": "Esmalte acrílico de alto brillo, secado rápido y alto poder cubriente. Para interiores y exteriores.",
+  "colores": [
+   "Transparente",
+   "Negro",
+   "Blanco",
+   "Rojo Bandera",
+   "Azul Talavera",
+   "Verde Chile",
+   "Rosa Mexicano",
+   "Celeste Tulum"
+  ],
   "categoria": "aerosol",
-  "subcategoria": "Aerosoles",
-  "marca": null,
-  "imagen": "assets/img/productos/aerosol-pintura-fluorescente.webp",
-  "imagenIlustrativa": false,
-  "fichaTecnica": null,
+  "subcategoria": "Esmalte acrílico en aerosol",
+  "marca": "Berel",
+  "imagen": "assets/img/productos/berel-esmalte-acrilico-aerosol-brillante.webp",
+  "imagenIlustrativa": true,
+  "fichaTecnica": {
+   "url": "https://fs4inq5psfy6zdpxht.berel.com/sites/default/files/2025-12/HT-AEROSOL%20ACRILICO.pdf",
+   "tipo": "pdf",
+   "fuente": "Berel"
+  },
+  "presentacion": "Aerosol 425 mL",
   "destacado": false,
   "orden": 164
  },
  {
-  "id": "aerosol-pintura-metalico",
-  "nombre": "AEROSOL PINTURA METÁLICO",
-  "descripcion": "Acabado elegante y metálico, resistente a rayaduras y corrosión ligera.",
+  "id": "berel-esmalte-acrilico-aerosol-mate",
+  "nombre": "BEREL ESMALTE ACRÍLICO EN AEROSOL MATE 425 mL",
+  "descripcion": "Esmalte acrílico de acabado mate, secado rápido y alto poder cubriente. Para interiores y exteriores.",
+  "colores": [
+   "Negro",
+   "Blanco"
+  ],
   "categoria": "aerosol",
-  "subcategoria": "Aerosoles",
-  "marca": null,
-  "imagen": "assets/img/productos/aerosol-pintura-metalico.webp",
-  "imagenIlustrativa": false,
-  "fichaTecnica": null,
+  "subcategoria": "Esmalte acrílico en aerosol",
+  "marca": "Berel",
+  "imagen": "assets/img/productos/berel-esmalte-acrilico-aerosol-mate.webp",
+  "imagenIlustrativa": true,
+  "fichaTecnica": {
+   "url": "https://fs4inq5psfy6zdpxht.berel.com/sites/default/files/2025-12/HT-AEROSOL%20ACRILICO.pdf",
+   "tipo": "pdf",
+   "fuente": "Berel"
+  },
+  "presentacion": "Aerosol 425 mL",
   "destacado": false,
   "orden": 165
  },
  {
-  "id": "aerosol-pintura-brillante",
-  "nombre": "AEROSOL PINTURA BRILLANTE",
-  "descripcion": "Pintura de acabado brillante, cubriente y de secado rápido.",
+  "id": "berel-esmalte-acrilico-aerosol-metalico",
+  "nombre": "BEREL ESMALTE ACRÍLICO EN AEROSOL METÁLICO 425 mL",
+  "descripcion": "Esmalte acrílico metálico de secado rápido, anticorrosivo y de fácil aplicación.",
+  "colores": [
+   "Oro",
+   "Aluminio",
+   "Cobre",
+   "Café Anodizado"
+  ],
   "categoria": "aerosol",
-  "subcategoria": "Aerosoles",
-  "marca": null,
-  "imagen": "assets/img/productos/aerosol-pintura-brillante.webp",
-  "imagenIlustrativa": false,
-  "fichaTecnica": null,
+  "subcategoria": "Esmalte acrílico en aerosol",
+  "marca": "Berel",
+  "imagen": "assets/img/productos/berel-esmalte-acrilico-aerosol-metalico.webp",
+  "imagenIlustrativa": true,
+  "fichaTecnica": {
+   "url": "https://fs4inq5psfy6zdpxht.berel.com/sites/default/files/2025-12/HT-AEROSOL%20ACRILICO.pdf",
+   "tipo": "pdf",
+   "fuente": "Berel"
+  },
+  "presentacion": "Aerosol 425 mL",
   "destacado": false,
   "orden": 166
  },
  {
-  "id": "aerosol-pintura",
-  "nombre": "AEROSOL PINTURA",
-  "descripcion": "Color vibrante y uniforme, resistente al paso del tiempo y uso interior/exterior.",
+  "id": "berel-fondo-acrilico-gris-aerosol",
+  "nombre": "BEREL FONDO ACRÍLICO GRIS EN AEROSOL 425 mL",
+  "descripcion": "Primera capa para metal antes del esmalte de acabado; ayuda a evitar la corrosión y prolonga la durabilidad.",
+  "colores": [
+   "Gris"
+  ],
   "categoria": "aerosol",
-  "subcategoria": "Aerosoles",
-  "marca": null,
-  "imagen": "assets/img/productos/aerosol-pintura.webp",
+  "subcategoria": "Fondo acrílico en aerosol",
+  "marca": "Berel",
+  "imagen": "assets/img/productos/berel-fondo-acrilico-gris-aerosol.webp",
   "imagenIlustrativa": false,
-  "fichaTecnica": null,
+  "fichaTecnica": {
+   "url": "https://fs4inq5psfy6zdpxht.berel.com/sites/default/files/2025-12/HT-AEROSOL%20ACRILICO.pdf",
+   "tipo": "pdf",
+   "fuente": "Berel"
+  },
+  "presentacion": "Aerosol 425 mL",
   "destacado": false,
   "orden": 167
- },
- {
-  "id": "aerosol-pintura-pretul",
-  "nombre": "AEROSOL PINTURA PRETUL",
-  "descripcion": "Pintura en spray de secado rápido, color intenso y acabado profesional.",
-  "categoria": "aerosol",
-  "subcategoria": "Aerosoles",
-  "marca": "Pretul",
-  "imagen": "assets/img/productos/aerosol-pintura-pretul.webp",
-  "imagenIlustrativa": false,
-  "fichaTecnica": null,
-  "destacado": false,
-  "orden": 168
  }
 ]

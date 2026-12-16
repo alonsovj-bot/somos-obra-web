@@ -31,7 +31,7 @@ somos-obra-web/
 ├── servicios.html · nosotros.html · contacto.html · 404.html
 ├── admin/index.html      Panel (estructura; se habilita con Supabase)
 ├── data/
-│   ├── productos.json    168 productos
+│   ├── productos.json    167 productos
 │   ├── categorias.json   10 categorías
 │   └── marcas.json
 ├── assets/
