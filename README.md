@@ -1,7 +1,7 @@
 # SOMOS OBRA — Sitio web
 
 Sitio en **HTML, CSS y JavaScript puro**, sin frameworks, sin npm y sin compilación.
-Se publica en **Cloudflare Pages** desde **GitHub**. Supabase se conectará en la siguiente fase.
+Se publica en **Cloudflare Pages** desde **GitHub**. El catálogo se lee de **Supabase**.
 
 ## Ejecutar en tu computadora
 
@@ -30,7 +30,8 @@ somos-obra-web/
 ├── producto.html         Detalle: producto.html?id=<id>
 ├── servicios.html · nosotros.html · contacto.html · 404.html
 ├── admin/index.html      Panel (estructura; se habilita con Supabase)
-├── data/
+├── supabase/migrations/  Tablas, políticas RLS y datos iniciales (ya aplicados)
+├── data/                 Respaldo local (solo si Supabase no responde)
 │   ├── productos.json    167 productos
 │   ├── categorias.json   10 categorías
 │   └── marcas.json
@@ -41,9 +42,25 @@ somos-obra-web/
 ├── _headers · robots.txt · favicon.ico
 ```
 
+## Supabase
+
+- Proyecto: `psbdgptkqvszcwyfofeh` (organización SomosObra-web). URL y clave pública en `assets/js/config.js`.
+- Tablas: `productos`, `categorias`, `marcas`. Cualquiera puede **leer** los registros con `activo = true`; nadie puede escribir desde el sitio (RLS).
+- La clave del sitio es la *publishable* (pública por diseño). **Nunca** pongas la `service_role` ni la clave secreta en el sitio.
+- `assets/js/data.js` consulta la API REST; si Supabase falla, usa `data/*.json`.
+- El total de cada categoría se calcula solo; no hay que mantenerlo.
+
 ## Editar productos (mientras no exista el panel)
 
-Cada producto en `data/productos.json`:
+En Supabase → **Table Editor** → `productos`. Los cambios se ven en el sitio al recargar, sin `git push`.
+Para ocultar un producto sin borrarlo, pon `activo` en `false`.
+
+Columnas: `id`, `nombre`, `descripcion`, `categoria_id`, `subcategoria`, `marca`, `imagen`, `imagen_ilustrativa`,
+`ficha_url` / `ficha_tipo` (`pdf` o `pagina`) / `ficha_fuente`, `colores`, `presentacion`, `destacado`, `orden`, `activo`.
+Las imágenes siguen en `assets/img/productos/` (subirlas requiere `git push`).
+
+`data/*.json` es solo respaldo: si cambias mucho el catálogo en Supabase, conviene actualizarlo de vez en cuando.
+Formato del respaldo, por producto en `data/productos.json`:
 
 ```json
 {
@@ -85,6 +102,6 @@ En `assets/img/marcas/`: Berel, Thermotek, PASA, FTP, Sika, Chovatek y Truper.
 - **Dominio**: al tenerlo, agregar `<link rel="canonical">`, Open Graph con URL absoluta y `sitemap.xml`.
 - **Fichas técnicas sin localizar** (se muestra "Solicita la ficha por WhatsApp"): Berelex, Rekolor, Esmalte Summa Brillante 6002, Thermotek Fiber Max 10, Max 7, Fiber Max 7, Fiber Max 3.
 - **Fichas a nivel línea** (enlace a la página del fabricante, no al PDF exacto): PASA Instalador (3) y PASA Emul. Asf. Fibratada; silletas FTP excepto piramidal. Confirmar variante exacta.
-- **Supabase**: tablas `productos`, `categorias`, `marcas`, `solicitudes` con RLS; reemplazar `assets/js/data.js`. Usar solo la clave pública (anon). Nunca la `service_role` en el sitio.
+- **Supabase (siguiente paso)**: imágenes en Supabase Storage y tabla `solicitudes` si se agrega un formulario.
 - **Panel administrativo** con Supabase Auth.
 - **SEO de productos**: el detalle se genera con JavaScript; con Supabase se puede evaluar generar páginas estáticas por producto.

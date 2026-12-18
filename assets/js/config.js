@@ -9,6 +9,13 @@ export const CONFIG = {
     telefonoHref: 'tel:+524432649828',
     correo: 'publicidadso@outlook.com',
     mensajeGeneral: 'Hola, quiero información sobre SOMOS OBRA.',
+    // Supabase: la clave "publishable" es pública por diseño (solo permite lo que dejan las políticas RLS).
+    // Nunca pongas aquí la clave secreta ni la service_role.
+    supabase: {
+        url: 'https://psbdgptkqvszcwyfofeh.supabase.co',
+        clavePublica: 'sb_publishable_OENYIad6CagPbckkwq_FyA_rn0X2XFi',
+    },
+    // Respaldo local: se usa solo si Supabase no responde.
     rutas: {
         productos: 'data/productos.json',
         categorias: 'data/categorias.json',
