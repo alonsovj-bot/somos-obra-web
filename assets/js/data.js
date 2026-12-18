@@ -33,8 +33,8 @@ function consultarSupabase(tabla, consulta) {
     });
 }
 
-/** Carga desde Supabase; si falla, desde el JSON local. Guarda en caché la promesa. */
-function cargar(clave, desdeSupabase, rutaRespaldo) {
+/** Carga desde Supabase; si falla, desde el respaldo local. Guarda en caché la promesa. */
+function cargar(clave, desdeSupabase, desdeRespaldo) {
     if (cache.has(clave)) return cache.get(clave);
 
     const peticion = (async () => {
@@ -44,7 +44,7 @@ function cargar(clave, desdeSupabase, rutaRespaldo) {
             console.warn(`[datos] Supabase no respondió para "${clave}"; uso el respaldo local.`, error);
         }
         try {
-            return { ok: true, data: await pedirJSON(rutaRespaldo) };
+            return { ok: true, data: await desdeRespaldo() };
         } catch (error) {
             console.error(`[datos] No se pudo cargar "${clave}":`, error);
             cache.delete(clave); // permite reintentar
@@ -75,25 +75,29 @@ function aProducto(f) {
     };
 }
 
+/** En el respaldo JSON, "activo": false oculta el registro igual que en Supabase. */
+const activos = (lista) => lista.filter((x) => x.activo !== false).map(({ activo, ...resto }) => resto);
+
 export const getProductos = () => cargar('productos',
     async () => (await consultarSupabase('productos', 'select=*&order=orden.asc,id.asc')).map(aProducto),
-    CONFIG.rutas.productos);
+    async () => activos(await pedirJSON(CONFIG.rutas.productos)));
 
-export const getCategorias = () => cargar('categorias', async () => {
-    const [filas, resP] = await Promise.all([
-        consultarSupabase('categorias', 'select=id,nombre,descripcion,imagen,orden&order=orden.asc'),
-        getProductos(),
-    ]);
+/** Agrega "total" con los productos visibles, así nunca queda desactualizado. */
+async function conTotales(categorias) {
+    const resP = await getProductos();
     if (!resP.ok) throw new Error(resP.error);
-    // "total" se calcula con los productos visibles, así nunca queda desactualizado.
     const conteo = new Map();
     for (const p of resP.data) conteo.set(p.categoria, (conteo.get(p.categoria) ?? 0) + 1);
-    return filas.map((c) => ({ ...c, total: conteo.get(c.id) ?? 0 }));
-}, CONFIG.rutas.categorias);
+    return categorias.map((c) => ({ ...c, total: conteo.get(c.id) ?? 0 }));
+}
+
+export const getCategorias = () => cargar('categorias',
+    async () => conTotales(await consultarSupabase('categorias', 'select=id,nombre,descripcion,imagen,orden&order=orden.asc')),
+    async () => conTotales(activos(await pedirJSON(CONFIG.rutas.categorias)).sort((a, b) => a.orden - b.orden)));
 
 export const getMarcas = () => cargar('marcas',
     () => consultarSupabase('marcas', 'select=id,nombre,logo&order=orden.asc'),
-    CONFIG.rutas.marcas);
+    async () => activos(await pedirJSON(CONFIG.rutas.marcas)).map(({ orden, ...m }) => m));
 
 /** Normaliza texto para búsquedas: minúsculas y sin acentos. */
 export function normalizar(texto = '') {

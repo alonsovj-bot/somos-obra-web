@@ -31,7 +31,8 @@ somos-obra-web/
 ├── servicios.html · nosotros.html · contacto.html · 404.html
 ├── admin/index.html      Panel (estructura; se habilita con Supabase)
 ├── supabase/migrations/  Tablas, políticas RLS y datos iniciales (ya aplicados)
-├── data/                 Respaldo local (solo si Supabase no responde)
+├── data/                 Catálogo (fuente de verdad; también respaldo del sitio)
+├── scripts/sincronizar.mjs  Copia data/*.json a Supabase
 │   ├── productos.json    167 productos
 │   ├── categorias.json   10 categorías
 │   └── marcas.json
@@ -48,19 +49,41 @@ somos-obra-web/
 - Tablas: `productos`, `categorias`, `marcas`. Cualquiera puede **leer** los registros con `activo = true`; nadie puede escribir desde el sitio (RLS).
 - La clave del sitio es la *publishable* (pública por diseño). **Nunca** pongas la `service_role` ni la clave secreta en el sitio.
 - `assets/js/data.js` consulta la API REST; si Supabase falla, usa `data/*.json`.
+- `data/*.json` es la **fuente de verdad**: Supabase se actualiza desde ahí con `scripts/sincronizar.mjs`.
 - El total de cada categoría se calcula solo; no hay que mantenerlo.
 
-## Editar productos (mientras no exista el panel)
+## Editar productos
 
-En Supabase → **Table Editor** → `productos`. Los cambios se ven en el sitio al recargar, sin `git push`.
-Para ocultar un producto sin borrarlo, pon `activo` en `false`.
+1. Edita `data/productos.json` (o `categorias.json` / `marcas.json`) en VS Code. Imágenes nuevas en `assets/img/productos/`.
+2. Revisa qué cambiaría (no modifica nada):
 
-Columnas: `id`, `nombre`, `descripcion`, `categoria_id`, `subcategoria`, `marca`, `imagen`, `imagen_ilustrativa`,
-`ficha_url` / `ficha_tipo` (`pdf` o `pagina`) / `ficha_fuente`, `colores`, `presentacion`, `destacado`, `orden`, `activo`.
-Las imágenes siguen en `assets/img/productos/` (subirlas requiere `git push`).
+   ```bash
+   node scripts/sincronizar.mjs
+   ```
 
-`data/*.json` es solo respaldo: si cambias mucho el catálogo en Supabase, conviene actualizarlo de vez en cuando.
-Formato del respaldo, por producto en `data/productos.json`:
+3. Si el resumen es correcto, aplícalo. El catálogo cambia en el sitio al recargar:
+
+   ```bash
+   node scripts/sincronizar.mjs --aplicar
+   ```
+
+4. Haz commit y `git push` (guarda el historial, actualiza el respaldo y publica las imágenes nuevas).
+
+El comando deja Supabase **igual** que los archivos: agrega, actualiza y **elimina** lo que ya no esté en ellos.
+Por eso no edites el catálogo en el Table Editor de Supabase: la siguiente sincronización lo revertiría.
+Antes de enviar nada revisa errores (ids repetidos, categorías que no existen, imágenes que faltan).
+
+**Clave secreta (una sola vez por computadora):** en Supabase → Project Settings → API Keys → *Secret keys*,
+crea o copia una clave `sb_secret_…` y guárdala en `C:\Users\<tu usuario>\.somos-obra\supabase.env`:
+
+```text
+SUPABASE_SECRET_KEY=sb_secret_...
+```
+
+Ese archivo está fuera del proyecto a propósito: nunca se sube a GitHub ni al sitio. No la compartas ni la pegues
+en chats. Si se filtra, bórrala en Supabase y crea otra.
+
+Cada producto en `data/productos.json`:
 
 ```json
 {
@@ -77,6 +100,8 @@ Formato del respaldo, por producto en `data/productos.json`:
   "orden": 10
 }
 ```
+
+Opcionales: `"colores": ["Negro", "Blanco"]`, `"presentacion": "Aerosol 425 mL"`, `"activo": false` (oculta el producto sin borrarlo).
 
 - `id`: único, sin espacios ni acentos (es la dirección del producto).
 - `imagen`: `null` muestra "Imagen pendiente".
